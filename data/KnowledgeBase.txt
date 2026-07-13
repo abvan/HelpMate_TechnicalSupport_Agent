@@ -1,0 +1,211 @@
+[
+  {
+    "kb_id": "KB-001",
+    "title": "VPN Disconnects After Windows Update (Cisco AnyConnect)",
+    "category": "Network",
+    "affected_system": "VPN",
+    "related_case_ids": ["CASE-0001"],
+    "owner_team": "Network Support",
+    "last_updated": "2025-01-15",
+    "keywords": [
+      "VPN",
+      "Cisco AnyConnect",
+      "Windows Update",
+      "KB505018",
+      "Remote Access"
+    ],
+    "problem": "Multiple users report that the VPN disconnects every few minutes after installing the latest Windows cumulative update.",
+    "symptoms": [
+      "VPN connects successfully",
+      "Disconnects after 2-5 minutes",
+      "Internal applications become inaccessible",
+      "Issue mainly affects remote users",
+      "VPN adapter resets visible in Event Viewer"
+    ],
+    "root_cause": "Windows Update KB505018 is incompatible with Cisco AnyConnect version 4.x network drivers.",
+    "resolution_steps": [
+      "Verify whether Windows Update KB505018 is installed.",
+      "Check Cisco AnyConnect version.",
+      "Upgrade Cisco AnyConnect to version 5.0.1 or later.",
+      "Run 'netsh winsock reset'.",
+      "Run 'ipconfig /flushdns'.",
+      "Restart the computer.",
+      "Reconnect to VPN and monitor for 30 minutes."
+    ],
+    "validation": [
+      "VPN remains connected for 30 minutes",
+      "Internal applications are accessible",
+      "No adapter reset events in Event Viewer"
+    ],
+    "escalation": [
+      "Issue persists after client upgrade",
+      "Multiple users from same region affected",
+      "VPN Gateway health degraded"
+    ]
+  },
+  {
+    "kb_id": "KB-002",
+    "title": "Outlook Repeatedly Prompts for Password",
+    "category": "Email",
+    "affected_system": "Microsoft Outlook",
+    "related_case_ids": ["CASE-0002"],
+    "owner_team": "Messaging Team",
+    "last_updated": "2025-01-18",
+    "keywords": [
+      "Outlook",
+      "Credential Manager",
+      "Exchange",
+      "Password Prompt",
+      "Office Repair"
+    ],
+    "problem": "Users continuously receive Outlook password prompts and mailbox synchronization stops.",
+    "symptoms": [
+      "Password prompt appears every minute",
+      "Emails stop syncing",
+      "Calendar not updating",
+      "Teams authentication also fails"
+    ],
+    "root_cause": "Corrupted Outlook profile and stale authentication tokens stored in Windows Credential Manager.",
+    "resolution_steps": [
+      "Close Outlook completely.",
+      "Open Windows Credential Manager.",
+      "Remove Outlook and Microsoft Office credentials.",
+      "Create a new Outlook profile.",
+      "Run Microsoft 365 Quick Repair.",
+      "Restart Outlook."
+    ],
+    "validation": [
+      "Inbox synchronizes successfully",
+      "Calendar updates correctly",
+      "Password prompt no longer appears"
+    ],
+    "escalation": [
+      "Exchange Online outage",
+      "Mailbox corruption suspected",
+      "Authentication loop continues"
+    ]
+  },
+  {
+    "kb_id": "KB-003",
+    "title": "HP Printer Offline / Print Queue Stuck",
+    "category": "Printing",
+    "affected_system": "HP Network Printer",
+    "related_case_ids": ["CASE-0003"],
+    "owner_team": "Desktop Support",
+    "last_updated": "2025-01-20",
+    "keywords": [
+      "Printer",
+      "Spooler",
+      "HP Driver",
+      "Print Queue"
+    ],
+    "problem": "Users are unable to print because the printer appears offline or jobs remain stuck in the print queue.",
+    "symptoms": [
+      "Printer appears online",
+      "Jobs remain queued",
+      "Print spooler service crashes",
+      "Multiple users affected"
+    ],
+    "root_cause": "Corrupted HP Universal Print Driver causes Print Spooler service failure.",
+    "resolution_steps": [
+      "Restart Print Spooler service.",
+      "Delete pending spool files.",
+      "Remove printer.",
+      "Install latest HP Universal Print Driver.",
+      "Reconnect printer.",
+      "Print a test page."
+    ],
+    "validation": [
+      "Queue clears",
+      "Printer online",
+      "Test page prints successfully"
+    ],
+    "escalation": [
+      "Hardware failure",
+      "Printer unreachable over network",
+      "Driver installation fails"
+    ]
+  },
+  {
+    "kb_id": "KB-004",
+    "title": "Active Directory Login Failure After Password Reset",
+    "category": "Identity & Access",
+    "affected_system": "Active Directory",
+    "related_case_ids": ["CASE-0004"],
+    "owner_team": "Identity Management",
+    "last_updated": "2025-01-22",
+    "keywords": [
+      "Active Directory",
+      "Password Reset",
+      "Azure AD",
+      "Replication",
+      "Account Unlock"
+    ],
+    "problem": "User is unable to log into Windows after successfully resetting their password.",
+    "symptoms": [
+      "Password reset succeeds",
+      "Windows login fails",
+      "Azure login works",
+      "Domain authentication rejected"
+    ],
+    "root_cause": "Password replication delay between Active Directory domain controllers.",
+    "resolution_steps": [
+      "Unlock user account.",
+      "Run 'repadmin /syncall'.",
+      "Verify Azure AD Connect synchronization.",
+      "Wait for replication.",
+      "Retry Windows login."
+    ],
+    "validation": [
+      "Login successful",
+      "Account unlocked",
+      "Password synchronized"
+    ],
+    "escalation": [
+      "Domain controller unavailable",
+      "Replication errors persist",
+      "Multiple users affected"
+    ]
+  },
+  {
+    "kb_id": "KB-005",
+    "title": "Microsoft Authenticator MFA Approval Not Received",
+    "category": "Security",
+    "affected_system": "Microsoft Authenticator",
+    "related_case_ids": ["CASE-0006"],
+    "owner_team": "Security Operations",
+    "last_updated": "2025-01-24",
+    "keywords": [
+      "MFA",
+      "Authenticator",
+      "Azure AD",
+      "Push Notification",
+      "Conditional Access"
+    ],
+    "problem": "Users do not receive Microsoft Authenticator push notifications during sign-in.",
+    "symptoms": [
+      "Login blocked at MFA step",
+      "Push notification never arrives",
+      "SMS fallback works",
+      "Authenticator app opens normally"
+    ],
+    "root_cause": "Authenticator notifications disabled or mobile device registration became corrupted.",
+    "resolution_steps": [
+      "Verify internet connectivity.",
+      "Enable notification permissions.",
+      "Remove existing MFA registration.",
+      "Re-register Microsoft Authenticator.",
+      "Complete a test sign-in."
+    ],
+    "validation": [
+      "Push notification received",
+      "MFA approval successful",
+      "User signs in successfully"
+    ],
+    "escalation": [
+      "Azure MFA service outage",
+      "Conditional Access policy issue",
+      "Repeated device registration failures"
+    ]
+  }
+]

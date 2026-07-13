@@ -1,0 +1,1 @@
+"""HelpMate backend package."""

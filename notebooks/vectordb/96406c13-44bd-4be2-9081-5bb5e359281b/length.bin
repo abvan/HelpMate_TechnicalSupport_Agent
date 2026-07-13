@@ -1,0 +1,14 @@
+Root Cause:
+        Authenticator notifications disabled or mobile device registration became corrupted.
+
+        Resolution Steps:
+        Verify internet connectivity.
+Enable notification permissions.
+Remove existing MFA registration.
+Re-register Microsoft Authenticator.
+Complete a test sign-in.
+
+        Validation:
+        Push notification received
+MFA approval successful
+User signs in success

@@ -1,0 +1,11 @@
+ticket_id,case_id,created_at,requester_id,department,channel,category,affected_system,priority,subject,description,status,assignee_id,resolution_code,time_to_resolve_hours,reopened,sla_breached,csat
+TCK-00001,CASE-0001,2025-01-08T09:15,USR-00101,Sales,Portal,VPN,VPN,P3,Cannot connect to VPN from home,"VPN disconnects every 3-5 minutes after Windows update.",Resolved,TECH-02,Fixed,2.5,No,No,5
+TCK-00002,CASE-0002,2025-01-09T11:42,USR-00145,Finance,Email,Email,Outlook,P3,Outlook keeps asking for password,"Outlook repeatedly prompts for credentials and emails are not syncing.",Resolved,TECH-04,Fixed,1.8,No,No,5
+TCK-00003,CASE-0003,2025-01-10T15:20,USR-00078,Engineering,Portal,Printing,Printer,P4,Printer offline,"Unable to print to HP Floor-2 printer.",Resolved,TECH-05,Fixed,0.9,No,No,4
+TCK-00004,CASE-0004,2025-01-11T08:35,USR-00189,HR,Phone,Account/Access,Active Directory,P3,Unable to login after password reset,"Password reset completed but login still fails.",Resolved,TECH-01,Fixed,1.2,No,No,5
+TCK-00005,CASE-0005,2025-01-12T10:18,USR-00211,Operations,Portal,Software,CRM,P2,CRM application not loading,"CRM dashboard shows blank page after login.",Resolved,TECH-06,Workaround,4.5,No,Yes,4
+TCK-00006,CASE-0001,2025-01-14T09:55,USR-00134,Engineering,Chat,VPN,VPN,P3,VPN disconnect after update,"Connection drops after installing latest Windows security patch.",Resolved,TECH-02,Fixed,2.1,No,No,5
+TCK-00007,CASE-0002,2025-01-15T13:08,USR-00095,Marketing,Portal,Email,Outlook,P3,Outlook authentication failed,"Password prompt appears every few minutes.",Resolved,TECH-04,Fixed,2.0,No,No,5
+TCK-00008,CASE-0006,2025-01-16T16:40,USR-00167,Finance,Email,Security,MFA,P2,MFA code not received,"User cannot receive Microsoft Authenticator approval.",Resolved,TECH-03,User Education,1.7,No,No,5
+TCK-00009,CASE-0007,2025-01-17T09:25,USR-00156,Engineering,Portal,Network,DNS,P2,Internal websites unreachable,"Company intranet and Git server fail to resolve.",Resolved,TECH-07,Fixed,3.8,No,No,4
+TCK-00010,CASE-0003,2025-01-18T14:15,USR-00208,Operations,Chat,Printing,Printer,P4,Printer queue stuck,"Print jobs remain in queue without printing.",Resolved,TECH-05,Fixed,1.3,No,No,5
